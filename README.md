@@ -1,79 +1,145 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🍕 Food Delivery Live Activity App
 
-# Getting Started
+A React Native iOS app that demonstrates Live Activities for food delivery tracking, similar to Zomato and other food delivery apps.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+## ✨ Features
 
-## Step 1: Start the Metro Server
+### 🚗 Dynamic Vehicle Movement
+- **Real-time vehicle tracking** with visual progress indicators
+- **Color-coded stages** that change based on delivery progress:
+  - 🚗 **Orange**: Driver heading to restaurant
+  - 🛵 **Blue**: Driver heading to user
+  - 📍 **Light Blue**: Driver nearby
+  - ✅ **Green**: Order delivered
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+### 📱 Live Activity Widget
+- **Zomato-style dark theme** with restaurant branding
+- **Dynamic progress timeline** showing:
+  - Vehicle position with real-time updates
+  - Restaurant status (active/completed)
+  - Home destination status
+- **Vehicle position text** that updates based on current stage
+- **Dynamic Island support** with compact, expanded, and minimal views
 
-To start Metro, run the following command from the _root_ of your React Native project:
+### 🔐 Smart Permission Handling
+- **Automatic permission checking** on app launch
+- **Visual permission status** indicator
+- **Disabled controls** when permissions are not granted
+- **Helpful alerts** guiding users to enable Live Activities
 
-```bash
-# using npm
-npm start
+### 📊 Order Flow Management
+- **5-stage delivery process**:
+  1. **Idle**: Ready to start
+  2. **Preparing**: Driver heading to restaurant
+  3. **On The Way**: Driver heading to user
+  4. **Nearby**: Driver is nearby
+  5. **Delivered**: Order completed
 
-# OR using Yarn
-yarn start
-```
+## 🚀 How to Use
 
-## Step 2: Start your Application
+### Prerequisites
+- iOS 16.1+ (required for Live Activities)
+- Xcode 15+
+- React Native 0.74+
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
+### Setup
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd LiveWidgetApp
+   ```
 
-### For Android
+2. **Install dependencies**
+   ```bash
+   npm install
+   cd ios && pod install && cd ..
+   ```
 
-```bash
-# using npm
-npm run android
+3. **Enable Live Activities**
+   - Go to **Settings > Privacy & Security > Live Activities**
+   - Enable Live Activities for the app
 
-# OR using Yarn
-yarn android
-```
+4. **Run the app**
+   ```bash
+   npx react-native run-ios
+   ```
 
-### For iOS
+### Testing the Live Activity
+1. **Start the app** and check if Live Activities are enabled
+2. **Tap "Start Food Delivery"** to begin tracking
+3. **Progress through stages**:
+   - Driver heading to restaurant
+   - Driver picked up order
+   - Driver heading to you
+   - Driver is nearby
+   - Order delivered
+4. **Check your device**:
+   - **Lock screen**: Shows the Live Activity widget
+   - **Dynamic Island**: Displays compact view
+   - **Long press Dynamic Island**: Shows expanded view
 
-```bash
-# using npm
-npm run ios
+## 🎨 Live Activity Features
 
-# OR using Yarn
-yarn ios
-```
+### Visual Elements
+- **Restaurant name** (La Pino'z Pizza)
+- **Zomato branding** in top-right corner
+- **Order status** in uppercase
+- **Arrival time** with green highlighting
+- **Progress timeline** with vehicle, restaurant, and home icons
+- **Vehicle position indicator** with descriptive text
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+### Dynamic Colors
+- **Vehicle icon**: Changes color based on current stage
+- **Restaurant icon**: Green when active, gray when completed
+- **Home icon**: Gray → Orange → Green as delivery progresses
+- **Progress dots**: Fill based on completed stages
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
+### Dynamic Island Views
+- **Compact**: Vehicle icon + arrival time
+- **Minimal**: Vehicle icon only
+- **Expanded**: Full order details with progress indicators
 
-## Step 3: Modifying your App
+## 🔧 Technical Implementation
 
-Now that you have successfully run the app, let's modify it.
+### Native Module (iOS)
+- `FoodDeliveryModule.swift`: Core Live Activity management
+- `FoodDeliveryLiveActivity.swift`: Widget UI implementation
+- `FoodDeliveryModuleHeader.m`: React Native bridge
 
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
+### React Native App
+- **Permission checking** with visual feedback
+- **Stage management** with color-coded indicators
+- **Activity tracking** with count display
+- **Error handling** with user-friendly alerts
 
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
+### Key Methods
+- `checkLiveActivityPermission()`: Check if Live Activities are enabled
+- `startActivity()`: Begin food delivery tracking
+- `updateActivity()`: Update order status and progress
+- `endActivity()`: Complete delivery and dismiss Live Activity
+- `getActivityCount()`: Get number of active activities
 
-## Congratulations! :tada:
+## 📱 Screenshots
 
-You've successfully run and modified your React Native App. :partying_face:
+The app provides a comprehensive food delivery tracking experience with:
+- Real-time vehicle movement visualization
+- Professional Zomato-style UI
+- Smart permission handling
+- Complete order flow management
 
-### Now what?
+## 🛠️ Troubleshooting
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
+### Live Activities Not Working
+1. Ensure iOS 16.1+ is installed
+2. Enable Live Activities in Settings
+3. Check app permissions
+4. Restart the app
 
-# Troubleshooting
+### Build Issues
+1. Clean build: `cd ios && xcodebuild clean`
+2. Reinstall pods: `pod install`
+3. Clear React Native cache: `npx react-native start --reset-cache`
 
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 📄 License
 
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is for educational purposes and demonstrates Live Activities implementation in React Native iOS apps.
